@@ -1,0 +1,19 @@
+[Unit]
+Description=ttymidi MIDI Bridge
+After=multi-user.target
+Wants=multi-user.target
+
+[Service]
+Type=simple
+User=pi
+#Espera FS
+ExecStartPre=/home/pi/waitFS.sh
+#Exec ttymidi
+ExecStart=/home/pi/start-midi.sh
+Restart=on-failure
+RestartSec=3
+StandarOutput=journal
+StandarError=journal
+
+[Install]
+WantedBy=multi-user.target
